@@ -1,0 +1,293 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, #101f3d 0%, #050b14 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Orqa fondagi harakatlanuvchi neon doiralar animatsiyasi */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: float-bg 10s infinite alternate ease-in-out;
+        }
+        body::before { background: #0072ff; top: 10%; left: 10%; }
+        body::after { background: #00f2fe; bottom: 10%; right: 10%; animation-delay: 5s; }
+
+        @keyframes float-bg {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(50px) scale(1.2); }
+        }
+
+        /* Asosiy ekran qismi */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(rgba(5, 11, 20, 0.5), rgba(5, 11, 20, 0.8)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1400');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            max-width: 800px;
+            width: 100%;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeInUp 1s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            color: #a0aec0;
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        /* Zamonaviy Neon Tugma */
+     .pulse-btn {
+    position: relative;
+    background: linear-gradient(135deg, #6e6e6e00 0%, #00000000 100%);
+    color: #fff;
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgb(0 145 255 / 40%);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+        .pulse-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(254, 0, 0, 0.555);
+        }
+
+        .pulse-btn:active { transform: scale(0.98); }
+
+        .pulse-btn:disabled {
+            background: #2d3748;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Aylana yuklanish (Loader) */
+        .loader {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+            margin-left: 15px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* --- NATIJALAR QISMI --- */
+        .results-container {
+                 min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(rgba(5, 11, 20, 0.685), rgb(5, 11, 20)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1400');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+      
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: none;
+        }
+
+        .sec-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* 2 Ustunli Layout: Chap tomon Teatrlar ro'yxati, O'ng tomon Detallar */
+        .app-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 968px) {
+            .app-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Kinoteatr Kartochkalari */
+        .cinema-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cinema-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cinema-card:hover, .cinema-card.active {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #00f2fe;
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cinema-card.active::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 20%; height: 60%;
+            width: 4px; background: #00f2fe;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .dist-badge {
+            background: rgba(0, 242, 254, 0.15);
+            color: #00f2fe;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* O'ng Tomon: Detal va Taymer Ekoni */
+        .details-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            position: sticky;
+            top: 40px;
+            min-height: 500px;
+            transition: all 0.5s ease;
+        }
+
+        .cinema-banner {
+            width: 100%;
+            height: 250px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Rasm o'zgarish animatsiyasi */
+        @keyframes imgFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .movie-row {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* --- REAL VAQT SONIYA TAYMERI (COUNTDOWN) --- */
+        .timer-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .timer-box {
+            background: linear-gradient(135deg, rgba(0, 114, 255, 0.2), rgba(0, 242, 254, 0.2));
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 65px;
+        }
+
+        .timer-num {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #00f2fe;
+            font-family: monospace;
+        }
+
+        .timer-label {
+            font-size: 0.65rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+        }
+
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
+            color: #718096;
+            font-style: italic;
+            text-align: center;
+        }

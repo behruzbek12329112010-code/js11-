@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cinema Locator</title>
+    <link rel="stylesheet" href="TIME.css">
+   
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="main-card">
+        
+            <p class="subtitle">O'zbekiston bo'ylab yoningizdagi eng yaqin kinoteatrlarni va filmlar boshlanish vaqtini soniyalarigacha real vaqt rejimida aniqlang.</p>
+            <p class="subtitle">Find cinemas near you instantly and track movie starting times with a live second-by-second countdown timer. Explore the world of cinema right where you are</p>
+            <p class="subtitle">Мгновенно определяйте расстояние до ближайших кинотеатров и узнавайте время начала сеансов с точностью до секунды благодаря живому таймеру</p>
+            <p class="subtitle"> اعثر على دور السينما القريبة منك على الفور وتابع مواعيد بدء الأفلام بمؤقت تنازلي حي ثانية بثانية. عالم السينما الآن بين يديك!</p>
+            <p class="subtitle">Bulunduğunuz konumdan en yakın sinemaya olan mesafeyi anında ölçün ve canlı sayaç sayesinde seans başlangıç zamanını saniyesi saniyesine öğrenin. Sinema dünyası artık size her zamankinden daha yakın</p>
+            <p class="subtitle">Сиз турган нуқтадан энг яқин кинотеатргача бўлган масофани ўлчанг ва сеанс бошланиш вақтини сонияма-сония жонли ҳисоблагич ёрдамида аниқланг. Кино олами энди сизга ҳар қачонгидан ҳам яқин</p>
+            <button id="locBtn" class="pulse-btn" onclick="initSmartLocator()">
+                <span id="btnText">Joylashuvimni Aniqlash</span>
+                <div class="loader" id="mainLoader"></div>
+            </button>
+        </div>
+    </header>
+
+    <main class="results-container" id="resultsArea">
+        <h2 class="sec-title">Sizga Eng Yaqin Kinoteatrlar Ketma-ketligi</h2>
+        
+        <div class="app-layout">
+            <div class="cinema-list" id="cinemaHtmlList"></div>
+
+            <div class="details-panel" id="detailsPanel">
+                <div class="empty-state">Batafsil ma'lumot va soniyali taymerni ko'rish uchun chap tomondan xohlagan kinoteatringizni tanlang.</div>
+            </div>
+        </div>
+    </main>
+
+
+<script src="TIME.js"></script>
+</body>
+</html>
